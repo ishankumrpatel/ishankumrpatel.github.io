@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savings Compounding Calculator (DKK)</title>
+<meta name="description" content="See what small, steady monthly savings can grow to with compound interest. Free calculator in DKK with ASK tax option.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Savings Compounding Calculator (DKK)">
+<meta property="og:description" content="See what small, steady monthly savings can grow to with compound interest. Free calculator in DKK with ASK tax option.">
+<meta property="og:image" content="https://ishankumrpatel.github.io/savings-calculator/og-image.png">
+<meta property="og:url" content="https://ishankumrpatel.github.io/savings-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--text:#1d2a24;--muted:#6f766f;--line:#e5dfd2;--accent:#1f7a56;--accent2:#c9a24a;--hero1:#14452f;--hero2:#1f7a56;--herot:#f4f1ea;--inp:#fffdf8;--dep:#d8cfb8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101412;--card:#181d1a;--text:#ece9e0;--muted:#8f978f;--line:#2a312c;--accent:#4fc08f;--accent2:#d7b560;--hero1:#0e2a1d;--hero2:#16573d;--herot:#f1eee4;--inp:#121614;--dep:#3a4a40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101412;--card:#181d1a;--text:#ece9e0;--muted:#8f978f;--line:#2a312c;--accent:#4fc08f;--accent2:#d7b560;--hero1:#0e2a1d;--hero2:#16573d;--herot:#f1eee4;--inp:#121614;--dep:#3a4a40;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600}
+header{margin-bottom:18px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:1.9rem;line-height:1.15;margin:4px 0 6px;font-family:Fraunces,Georgia,serif;font-weight:600}
+.sub{color:var(--muted);margin:0}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--herot);border-radius:20px;padding:24px 22px;margin-bottom:16px}
+.hero .lbl{font-size:.8rem;opacity:.8}
+.hero .big{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.1;margin:2px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.stats span{display:block;font-size:.72rem;opacity:.8}
+.stats b{font-size:1.02rem;font-weight:600}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
+.f{margin-bottom:14px}
+.f .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.f label{font-size:.85rem;font-weight:500}
+.f input[type=number]{width:96px;text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--inp);color:var(--text);font:inherit}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;padding-top:6px;border-top:1px solid var(--line)}
+.chk input{margin-top:3px;accent-color:var(--accent)}
+.chart{position:relative}
+.tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--text);color:var(--bg);font-size:.78rem;padding:6px 9px;border-radius:8px;opacity:0;white-space:nowrap;transition:opacity .1s}
+.legend{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+tr:last-child td{border-bottom:0;font-weight:600}
+.foot{color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Compound interest</div>
+<h1>See what small, steady savings can become</h1>
+<p class="sub">Adjust the sliders. Everything updates instantly. Amounts in DKK.</p>
+</header>
+
+<section class="hero">
+<div class="lbl">Estimated value after <span id="yl">20</span> years</div>
+<div class="big" id="k1"></div>
+<div class="stats">
+<div><span>You deposit</span><b id="k2"></b></div>
+<div><span>Growth earned</span><b id="k3"></b></div>
+<div><span>In today’s money</span><b id="k4"></b></div>
+</div>
+</section>
+
+<div class="layout">
+<aside class="card">
+<h2>Your plan</h2>
+<div class="f"><div class="top"><label for="m">Monthly deposit (kr)</label><input id="m_n" type="number" min="0"></div><input id="m" type="range" min="0" max="10000" step="50" value="480"></div>
+<div class="f"><div class="top"><label for="y">Years</label><input id="y_n" type="number" min="1" max="60"></div><input id="y" type="range" min="1" max="60" step="1" value="20"></div>
+<div class="f"><div class="top"><label for="r">Return per year (%)</label><input id="r_n" type="number" step="0.1"></div><input id="r" type="range" min="0" max="15" step="0.1" value="7"></div>
+<div class="f"><div class="top"><label for="g">Yearly deposit raise (%)</label><input id="g_n" type="number" step="0.5"></div><input id="g" type="range" min="0" max="10" step="0.5" value="0"></div>
+<div class="f"><div class="top"><label for="s">Starting amount (kr)</label><input id="s_n" type="number" min="0"></div><input id="s" type="range" min="0" max="500000" step="1000" value="0"></div>
+<div class="f"><div class="top"><label for="i">Inflation (%)</label><input id="i_n" type="number" step="0.1"></div><input id="i" type="range" min="0" max="8" step="0.1" value="2"></div>
+<div class="chk"><input id="t" type="checkbox" checked><label for="t">Deduct 17% ASK tax on returns each year</label></div>
+</aside>
+
+<div>
+<div class="card">
+<h2>Growth over time</h2>
+<div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+<div class="legend"><span><i style="background:var(--dep)"></i>Your deposits</span><span><i style="background:var(--accent)"></i>Total value</span></div>
+<p class="foot" id="note" style="margin:8px 0 0"></p>
+</div>
+<div class="card scroll">
+<h2>Year by year</h2>
+<table><thead><tr><th>Year</th><th>Deposited</th><th>Value</th><th>Growth</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</div>
+</div>
+<p class="foot">An illustration, not financial advice. Real returns vary every year and can be negative. The ASK has a deposit ceiling based on account value, so very large balances may not allow further deposits.</p>
+</main>
+<script>
+var ids=["m","y","r","g","s","i"],$=function(x){return document.getElementById(x)};
+var f=function(n){return Math.round(n).toLocaleString("da-DK")+" kr"};
+var v=function(id){var x=parseFloat($(id+"_n").value);return isNaN(x)?0:x};
+var D=[],geo={};
+function calc(){
+ var m=v("m"),Y=Math.max(1,Math.min(60,Math.round(v("y")))),r=v("r")/100,s=v("s"),g=v("g")/100,inf=v("i")/100;
+ var tax=$("t").checked?0.17:0,net=r>0?r*(1-tax):r,mi=net/12,bal=s,dep=s,dm=m;D=[];
+ for(var yr=1;yr<=Y;yr++){for(var k=0;k<12;k++){bal=bal*(1+mi)+dm;dep+=dm}D.push({y:yr,d:dep,b:bal});dm*=1+g}
+ var L=D[D.length-1];
+ $("yl").textContent=Y;$("k1").textContent=f(L.b);$("k2").textContent=f(L.d);$("k3").textContent=f(L.b-L.d);$("k4").textContent=f(L.b/Math.pow(1+inf,Y));
+ $("note").textContent="Effective return used: "+(net*100).toFixed(2)+"% per year"+(tax?" (after 17% tax)":"")+". Growth makes up "+Math.round((L.b-L.d)/(L.b||1)*100)+"% of the final value.";
+ draw();
+ var rows="",st=Y>25?5:1;
+ D.forEach(function(p){if(p.y%st===0||p.y===Y)rows+="<tr><td>"+p.y+"</td><td>"+f(p.d)+"</td><td>"+f(p.b)+"</td><td>"+f(p.b-p.d)+"</td></tr>"});
+ $("rows").innerHTML=rows;
+}
+function draw(){
+ var W=640,H=260,pl=8,pr=8,pt=10,pb=24,mx=D[D.length-1].b||1,n=D.length;
+ var X=function(j){return pl+(n>1?j/(n-1):0)*(W-pl-pr)},Yp=function(a){return pt+(1-a/mx)*(H-pt-pb)};
+ var a="",b="",da="",grid="";
+ D.forEach(function(p,j){b+=(j?"L":"M")+X(j)+" "+Yp(p.b);da+=(j?"L":"M")+X(j)+" "+Yp(p.d)});
+ var base=Yp(0);
+ for(var t=0;t<=4;t++){var gy=pt+t*(H-pt-pb)/4;grid+='<line x1="0" x2="'+W+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)"/>'}
+ var lab="",ls=Math.max(1,Math.round(n/6));
+ D.forEach(function(p,j){if((j+1)%ls===0||j===n-1)lab+='<text x="'+X(j)+'" y="'+(H-6)+'" font-size="11" fill="var(--muted)" text-anchor="middle">'+p.y+'</text>'});
+ geo={W:W,X:X,Yp:Yp,pl:pl,pr:pr};
+ $("chart").querySelector("svg")&&$("chart").querySelector("svg").remove();
+ $("chart").insertAdjacentHTML("afterbegin",'<svg id="sv" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Savings value by year">'+grid+
+ '<path d="'+b+'L'+X(n-1)+' '+base+'L'+X(0)+' '+base+'Z" fill="var(--accent)" opacity=".16"/>'+
+ '<path d="'+da+'L'+X(n-1)+' '+base+'L'+X(0)+' '+base+'Z" fill="var(--dep)" opacity=".85"/>'+
+ '<path d="'+b+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>'+lab+
+ '<line id="vl" y1="'+pt+'" y2="'+base+'" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/><circle id="dot" r="5" fill="var(--accent)" stroke="var(--card)" stroke-width="2" opacity="0"/></svg>');
+ var sv=$("sv");
+ sv.addEventListener("pointermove",function(e){
+  var rc=sv.getBoundingClientRect(),px=(e.clientX-rc.left)/rc.width*W,j=Math.round((px-pl)/(W-pl-pr)*(n-1));
+  j=Math.max(0,Math.min(n-1,j));var p=D[j],x=X(j),y=Yp(p.b);
+  $("vl").setAttribute("x1",x);$("vl").setAttribute("x2",x);$("vl").setAttribute("opacity",1);
+  $("dot").setAttribute("cx",x);$("dot").setAttribute("cy",y);$("dot").setAttribute("opacity",1);
+  var tp=$("tip");tp.innerHTML="Year "+p.y+": <b>"+f(p.b)+"</b> (deposited "+f(p.d)+")";tp.style.opacity=1;
+  var left=x/W*rc.width-tp.offsetWidth/2;tp.style.left=Math.max(0,Math.min(rc.width-tp.offsetWidth,left))+"px";
+ });
+ sv.addEventListener("pointerleave",function(){$("tip").style.opacity=0;$("vl").setAttribute("opacity",0);$("dot").setAttribute("opacity",0)});
+}
+ids.forEach(function(id){
+ $(id+"_n").value=$(id).value;
+ $(id).addEventListener("input",function(){$(id+"_n").value=$(id).value;calc()});
+ $(id+"_n").addEventListener("input",function(){$(id).value=$(id+"_n").value;calc()});
+});
+$("t").addEventListener("change",calc);
+calc();
+</script>
+</body>
+</html>
