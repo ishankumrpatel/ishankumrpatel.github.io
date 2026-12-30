@@ -62,6 +62,9 @@ nav .links a.hl{color:var(--gold-lt);font-weight:500}
 footer{border-top:1px solid var(--bdr);padding:28px 24px;text-align:center;font-size:.78rem;color:rgba(184,176,160,.6);position:relative}
 .ebooks p{color:var(--dim);font-weight:300;max-width:640px;margin-bottom:20px}.ebooks h2{margin-bottom:14px}.ebooks .note{font-size:.82rem;margin-top:16px}
 .ebooks{padding:28px 0 48px;text-align:center;scroll-margin-top:-13px}.ebooks p{margin-left:auto;margin-right:auto}.ebooks .formkit-form{margin-left:auto!important;margin-right:auto!important;text-align:left}
+.hero{position:relative}.me{position:absolute;right:24px;top:150px;width:260px;height:260px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.hero h1,.hero p{max-width:600px}.covers{display:flex;justify-content:center;gap:20px;margin:8px 0 28px}.covers img{width:180px;max-width:45%;height:auto;border-radius:8px}
+@media(max-width:900px){.me{position:static;display:block;width:180px;height:180px;margin-bottom:24px}}
 @media(max-width:720px){html{scroll-padding-top:0}nav{position:static}.ebooks{scroll-margin-top:0}.two,.three,.mini,.posts{grid-template-columns:1fr}.job{grid-template-columns:1fr}.hero{padding-top:70px}nav .links a{margin:0 14px 0 0}}
 </style>
 </head>
@@ -73,6 +76,7 @@ footer{border-top:1px solid var(--bdr);padding:28px 24px;text-align:center;font-
 
 <main id="top">
 <div class="wrap hero">
+  <img class="me" src="/me.jpg" width="600" height="600" alt="Portrait of Ishankumar Patel">
   <span class="eyebrow">Copenhagen · Entrepreneur &amp; Community Builder</span>
   <h1>Building communities that help people <em>thrive.</em></h1>
   <p>I'm Ishankumar, founder of <strong>Rise &amp; Thrive</strong>, a nutrition and wellness community with 500+ lives impacted. I share simple, practical health knowledge through the community and my blog, NourishXplore.</p>
@@ -88,6 +92,7 @@ footer{border-top:1px solid var(--bdr);padding:28px 24px;text-align:center;font-
 <section id="ebooks" class="ebooks"><div class="wrap">
   <h2>Get my 2 nutrition e-books, free</h2>
   <p><strong>Rainbow Plates</strong> for parents of growing children, and <strong>Nourish to Flourish</strong> for adults. Sign up, then confirm your email to download both.</p>
+  <div class="covers"><img src="/cover-rainbow.jpg" width="360" height="540" alt="Cover of Rainbow Plates"><img src="/cover-nourish.jpg" width="360" height="540" alt="Cover of Nourish to Flourish"></div>
   <script async data-uid="5065b89995" src="https://ishankumar-patel.kit.com/5065b89995/index.js"></script>
   <p class="note">Your details are stored with Kit, my email service. <a href="/privacy.html">Read the privacy policy</a>.</p>
 </div></section>
